@@ -3,7 +3,7 @@ int count;
 
 void dfs(int vertex, int visited[], int graph[count][count]) {
   visited[vertex] = 1;
-  printf("%d/n", vertex);
+  printf("%d\n", vertex);
   for (int i = 0; i < count; i++) {
     if (graph[vertex][i] && !visited[i]) {
       dfs(i, visited, graph);
