@@ -7,9 +7,11 @@ struct node {
   struct node *prev;
 };
 
-struct node *create_ll() {
+struct node *head = NULL;
+
+void create_ll() {
   int n, data;
-  struct node *head = NULL, *temp, *newNode;
+  struct node *temp, *newNode;
   printf("Enter number of nodes to be created: ");
   scanf("%d", &n);
   for (int i = 0; i < n; i++) {
@@ -30,12 +32,32 @@ struct node *create_ll() {
       temp = newNode;
     }
   }
-  return head;
+}
+
+void insert_at_beginning(int data) {
+  struct node *newNode;
+  newNode = malloc(sizeof(struct node));
+  newNode->data = data;
+  newNode->prev = NULL;
+  newNode->next = head;
+  head = newNode;
+}
+
+void insert_at_end(int data) {
+  struct node *newNode, *temp;
+  newNode = malloc(sizeof(struct node));
+  newNode->data = data;
+  newNode->next = NULL;
+  temp = head;
+  while (temp->next != NULL) {
+    temp = temp->next;
+  }
+  newNode->prev = temp;
 }
 
 int main() {
-  struct node *head = NULL, *temp;
-  head = create_ll();
+  struct node *temp;
+  create_ll();
   temp = head;
   while (temp->next != NULL) {
     printf("%d <-> ", temp->data);
