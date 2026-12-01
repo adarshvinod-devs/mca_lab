@@ -53,16 +53,85 @@ void insert_at_end(int data) {
     temp = temp->next;
   }
   newNode->prev = temp;
+  temp->next = newNode;
 }
 
-int main() {
-  struct node *temp;
-  create_ll();
-  temp = head;
+void insert_at_position(int data, int pos) {
+  struct node *newNode = malloc(sizeof(struct node));
+  struct node *temp = head;
+  for (int i = 0; i < pos - 1; i++) {
+    temp = temp->next;
+  }
+  newNode->data = data;
+  newNode->next = temp->next;
+  newNode->prev = temp;
+  temp->next = newNode;
+}
+
+void delete(int pos) {
+  struct node *temp = head;
+  struct node *toDelete;
+  for (int i = 0; i < pos - 1; i++) {
+    temp = temp->next;
+  }
+  toDelete = temp->next;
+  temp->next = toDelete->next;
+  temp->prev = toDelete->prev;
+  toDelete->next = NULL;
+  toDelete->prev = NULL;
+  free(toDelete);
+}
+
+void display_ll() {
+  struct node *temp = head;
   while (temp->next != NULL) {
     printf("%d <-> ", temp->data);
     temp = temp->next;
   }
   printf("%d\n", temp->data);
+}
+
+int main() {
+  int choice, data, pos, exitFlag = 0;
+  while (exitFlag == 0) {
+    printf("1 -> Create a Linked List\n2 -> Display Linked List\n3 -> Insert "
+           "element at beginning\n4 -> Insert element at end\n5 -> Insert "
+           "element at position\n6 -> Delete a node\n0 -> Exit\n");
+    printf("Enter your choice : ");
+    scanf("%d", &choice);
+    switch (choice) {
+    case 1:
+      create_ll();
+      break;
+    case 2:
+      display_ll();
+      break;
+    case 3:
+      printf("Enter element to insert : ");
+      scanf("%d", &data);
+      insert_at_beginning(data);
+      break;
+    case 4:
+      printf("Enter element to insert : ");
+      scanf("%d", &data);
+      insert_at_end(data);
+      break;
+    case 5:
+      printf("Enter element to insert : ");
+      scanf("%d", &data);
+      printf("Enter position to insert : ");
+      scanf("%d", &pos);
+      insert_at_position(data, pos);
+      break;
+    case 6:
+      printf("Enter position to delete : ");
+      scanf("%d", &pos);
+      delete(pos);
+      break;
+    case 0:
+      exitFlag = 1;
+      break;
+    }
+  }
   return 0;
 }
